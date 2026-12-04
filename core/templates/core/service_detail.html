@@ -1,0 +1,7 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ service.title }} - NZDEV{% endblock %}
+{% block meta %}{{ service.summary }}{% endblock %}
+{% block content %}
+<section class="page-h"><div class="wrap"><a href="{% url 'core:services' %}" class="more" style="margin:0">← All services</a><div class="ic" style="margin-top:18px;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--glow);color:var(--c1)"><i class="{{ service.icon }}"></i></div><h1>{{ service.title }}</h1><p class="muted" style="max-width:640px">{{ service.summary }}</p></div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="prose">{{ service.body|linebreaks }}</div>
+<a href="{% url 'core:contact' %}?service={{ service.slug }}" class="btn btn-p" style="margin-top:20px">Discuss this service <i class="fa-solid fa-arrow-right"></i></a></div></section>{% endblock %}

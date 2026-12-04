@@ -1,0 +1,6 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ post.title }} - NZDEV{% endblock %}
+{% block meta %}{{ post.summary }}{% endblock %}
+{% block content %}
+<section class="page-h"><div class="wrap"><a href="{% url 'core:newsroom' %}" class="more" style="margin:0">← Newsroom</a><h1>{{ post.title }}</h1><p class="muted">{{ post.get_category_display }} · {{ post.published_at|date:"j F Y" }}</p></div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="prose">{{ post.body|linebreaks }}</div></div></section>{% endblock %}

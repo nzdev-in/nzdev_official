@@ -1,0 +1,85 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ site.company_name }}{% endblock %}</title>
+<meta name="description" content="{% block meta %}NZDEV builds AI-powered apps, custom software, websites, automation and data solutions for organisations worldwide.{% endblock %}">
+<meta property="og:title" content="{% block ogtitle %}{{ site.company_name }}{% endblock %}"><meta property="og:image" content="{% static 'core/nzdev-mark.png' %}"><meta name="theme-color" content="#0d0f11">
+<link rel="icon" href="{% static 'core/favicon.png' %}">
+<script>try{var t=localStorage.getItem('nz-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'core/theme.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="nz">
+<a href="#main" class="skip">Skip to content</a>
+<div class="bg-grid" aria-hidden="true"></div><div class="bg-aurora" aria-hidden="true"></div>
+<header class="island" id="island">
+  <a href="{% url 'core:home' %}" class="brand notranslate" translate="no"><img src="{% static 'core/nzdev-mark.png' %}" alt="">NZDEV</a>
+  <nav class="links" aria-label="Main">
+    <div class="dd"><a href="{% url 'core:services' %}" class="{% if 'services' in request.path %}on{% endif %}">Services ▾</a>
+      <div class="dd-menu">{% for s in nav_services %}<a href="{{ s.get_absolute_url }}">{{ s.title }}</a>{% endfor %}</div></div>
+    <a href="{% url 'core:work' %}" class="{% if '/work' in request.path %}on{% endif %}">Work</a>
+    <a href="{% url 'core:group' %}" class="{% if request.path == '/group/' %}on{% endif %}">Group</a>
+    <a href="{% url 'core:newsroom' %}" class="{% if '/newsroom' in request.path %}on{% endif %}">Newsroom</a>
+    <a href="{% url 'core:careers' %}" class="{% if '/careers' in request.path %}on{% endif %}">Careers</a>
+    <a href="{% url 'core:contact' %}" class="btn btn-p" style="padding:8px 18px">Contact</a>
+  </nav>
+  <div class="tools">
+    <div class="lang" id="lang"><button class="ibtn" id="langBtn" aria-label="Change language"><i class="fa-solid fa-globe"></i><span id="langCur">EN</span></button><div class="lang-menu" id="langMenu"></div></div>
+    <button class="ibtn" id="themeBtn" aria-label="Switch dark or light mode"><i class="fa-solid fa-circle-half-stroke"></i></button>
+    <button class="ibtn burger" id="burger" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+<div class="mob" id="mob"><a href="{% url 'core:services' %}">Services</a><a href="{% url 'core:work' %}">Work</a><a href="{% url 'core:group' %}">Group</a><a href="{% url 'core:newsroom' %}">Newsroom</a><a href="{% url 'core:careers' %}">Careers</a><a href="{% url 'core:contact' %}">Contact</a></div></header>
+<main id="main">{% block content %}{% endblock %}</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-g">
+    <div><div class="brand notranslate" translate="no"><img src="{% static 'core/nzdev-mark.png' %}" alt="">NZDEV</div>
+      {% if site.tagline %}<p class="muted" style="margin-top:14px;max-width:320px;line-height:1.6">{{ site.tagline }}</p>{% endif %}
+      <div class="soc">
+        {% if site.linkedin %}<a href="{{ site.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>{% endif %}
+        {% if site.x_twitter %}<a href="{{ site.x_twitter }}" target="_blank" rel="noopener" aria-label="X"><i class="fab fa-x-twitter"></i></a>{% endif %}
+        {% if site.github %}<a href="{{ site.github }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>{% endif %}
+        {% if site.instagram %}<a href="{{ site.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>{% endif %}
+        {% if site.youtube %}<a href="{{ site.youtube }}" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>{% endif %}
+        {% if site.whatsapp %}<a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>{% endif %}
+      </div></div>
+    <div><h4>Company</h4><a href="{% url 'core:group' %}">Group</a><a href="{% url 'core:global' %}">Global presence</a><a href="{% url 'core:newsroom' %}">Newsroom</a><a href="{% url 'core:careers' %}">Careers</a></div>
+    <div><h4>Connect</h4><a href="{% url 'core:contact' %}">Start a project</a><a href="{% url 'core:partners' %}">Partners</a><a href="{% url 'core:investors' %}">Investors</a><a href="{% url 'core:contact' %}?topic=press">Press</a></div>
+    <div><h4>Contact</h4>
+      {% if site.public_email %}<a href="mailto:{{ site.public_email }}">{{ site.public_email }}</a>{% endif %}
+      {% if site.phone %}<a href="tel:{{ site.phone }}">{{ site.phone }}</a>{% endif %}
+      {% if site.address %}<p class="muted" style="font-size:.9rem;line-height:1.5">{{ site.address|linebreaksbr }}</p>{% endif %}
+      {% if not site.public_email and not site.phone %}<a href="{% url 'core:contact' %}">Send us a message</a>{% endif %}
+    </div>
+  </div>
+  <div class="copy"><span>© {{ year }} <span class="notranslate" translate="no">NZDEV</span>. All rights reserved.</span>
+    <span><a href="{% url 'core:legal' 'privacy' %}" style="display:inline;margin-right:14px">Privacy</a><a href="{% url 'core:legal' 'terms' %}" style="display:inline;margin-right:14px">Terms</a><a href="{% url 'core:legal' 'cookies' %}" style="display:inline">Cookies</a></span></div>
+</div>
+<div class="wordmark notranslate" translate="no" aria-hidden="true">NZDEV</div></footer>
+<div class="cookie" id="cookie" role="dialog" aria-label="Cookie notice"><p style="margin:0 0 12px;font-size:.9rem;line-height:1.5">We use only essential storage: your language and light/dark choice. <a href="{% url 'core:legal' 'cookies' %}" style="color:var(--c1)">Details</a></p><button class="btn btn-p" id="cookieOk" style="padding:8px 20px">Got it</button></div>
+<div id="gt-el"></div>
+<script>
+(function(){
+ var d=document,root=d.documentElement,$=function(i){return d.getElementById(i)};
+ var isl=$('island');function sc(){isl.classList.toggle('compact',window.scrollY>80)}sc();addEventListener('scroll',sc,{passive:true});
+ $('themeBtn').onclick=function(){var n=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('nz-theme',n)}catch(e){}};
+ $('burger').onclick=function(){$('mob').classList.toggle('open')};
+ try{if(!localStorage.getItem('nz-cookie'))$('cookie').classList.add('show');$('cookieOk').onclick=function(){localStorage.setItem('nz-cookie','1');$('cookie').classList.remove('show')}}catch(e){}
+ var L=[['en','English','EN'],['hi','हिन्दी','HI'],['pa','ਪੰਜਾਬੀ','PA'],['es','Español','ES'],['fr','Français','FR'],['de','Deutsch','DE'],['pt','Português','PT'],['ar','العربية','AR'],['zh-CN','中文','ZH'],['ja','日本語','JA'],['ru','Русский','RU']];
+ function cur(){var m=d.cookie.match(/googtrans=\/en\/([^;]+)/);return m?m[1]:'en'}
+ function setCk(v){var e=v?'':';expires=Thu, 01 Jan 1970 00:00:00 GMT';d.cookie='googtrans='+v+';path=/'+e;d.cookie='googtrans='+v+';path=/;domain='+location.hostname+e}
+ var c=cur(),menu=$('langMenu');
+ L.forEach(function(l){var b=d.createElement('button');b.textContent=l[1];b.onclick=function(){setCk(l[0]==='en'?'':'/en/'+l[0]);location.reload()};menu.appendChild(b);if(l[0]===c)$('langCur').textContent=l[2]});
+ if(c==='ar')root.dir='rtl';
+ $('langBtn').onclick=function(e){e.stopPropagation();$('lang').classList.toggle('open')};
+ d.addEventListener('click',function(){$('lang').classList.remove('open')});
+ if(c!=='en'){window.gtInit=function(){new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'gt-el')};var s=d.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=gtInit';d.body.appendChild(s)}
+ d.addEventListener('pointermove',function(e){var t=e.target.closest&&e.target.closest('.card,.row-s');if(t){var r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')}});
+ var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('show');io.unobserve(x.target)}})},{threshold:.12});
+ d.querySelectorAll('.fade-up').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{% extends 'core/base.html' %}
+{% block title %}Newsroom - NZDEV{% endblock %}
+{% block content %}
+<section class="page-h"><div class="wrap"><span class="kick">Newsroom</span><h1>News &amp; insights</h1><p class="muted">Press enquiries: <a href="{% url 'core:contact' %}?topic=press" style="color:var(--c1)">contact us</a>.</p></div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap">
+{% if posts %}<div class="grid g3">{% for p in posts %}<a href="{{ p.get_absolute_url }}" class="card"><span class="tag">{{ p.get_category_display }}</span><h3>{{ p.title }}</h3><p class="muted">{{ p.summary }}</p><p class="muted" style="font-size:.8rem;margin-top:12px">{{ p.published_at|date:"j M Y" }}</p></a>{% endfor %}</div>
+{% else %}<div class="empty"><h3>No news yet.</h3><p class="muted">Announcements and press releases will appear here.</p></div>{% endif %}
+</div></section>{% endblock %}

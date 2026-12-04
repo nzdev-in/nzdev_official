@@ -1,0 +1,4 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ page.title }} - NZDEV{% endblock %}
+{% block content %}<section class="page-h"><div class="wrap"><h1>{{ page.title }}</h1><p class="muted">Last updated {{ page.updated_at|date:"j F Y" }}</p></div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="prose">{{ page.body|linebreaks }}</div></div></section>{% endblock %}

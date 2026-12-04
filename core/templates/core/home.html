@@ -1,0 +1,70 @@
+{% extends 'core/base.html' %}{% load static %}
+{% block title %}NZDEV - Intelligent Software for the World{% endblock %}
+{% block content %}
+<section class="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wall" aria-hidden="true"><div class="w"><img src="{% static 'core/nzdev-mark.png' %}" alt=""></div></div>
+  <div class="wrap">
+    <span class="pill"><i></i>NZDEV Technology is open for new projects</span>
+    <h1><span class="ln"><span>Intelligent software,</span></span><span class="ln"><span><b>built for the world.</b></span></span></h1>
+    <p class="lead muted">We design and build AI-powered apps, custom software, websites and automation for organisations anywhere, from the first idea to a system that runs.</p>
+    <div class="acts"><a href="{% url 'core:contact' %}" class="btn btn-p">Start a project</a><a href="{% url 'core:services' %}" class="btn btn-g">See what we build</a></div>
+  </div>
+</section>
+
+<section class="sec"><div class="wrap split">
+  <div class="stick"><h2 class="t">What we build</h2><p class="muted" style="margin-top:16px;max-width:340px">Custom work shaped around each client, with or without AI.</p></div>
+  <div class="idx">{% for s in services %}<a href="{{ s.get_absolute_url }}" class="row-s"><div class="ic"><i class="{{ s.icon }}"></i></div><div><h3>{{ s.title }}</h3><p class="muted">{{ s.summary }}</p></div><i class="fa-solid fa-arrow-up-right go"></i></a>{% empty %}<div class="empty muted">Services coming soon.</div>{% endfor %}</div>
+</div></section>
+
+{% if active_divisions %}<section class="sec" style="padding-top:0"><div class="wrap"><div class="panel">
+  <div class="split" style="grid-template-columns:1fr 1fr;align-items:center">
+    <div><h2 class="t">One group,<br>built to grow.</h2><p class="muted" style="margin-top:18px;max-width:420px">NZDEV is a newly started group with a global outlook. We begin with technology and are designed to expand over time.</p><a href="{% url 'core:group' %}" class="btn btn-g" style="margin-top:26px">About the group</a></div>
+    <div class="grid">{% for d in active_divisions %}<a href="{% url 'core:services' %}" class="card"><div class="ic"><i class="{{ d.icon }}"></i></div><h3>{{ d.name }}</h3><p class="muted">{{ d.summary }}</p></a>{% endfor %}</div>
+  </div></div></div></section>{% endif %}
+
+<section class="sec alt"><div class="wrap">
+  <div class="sec-h"><h2>Selected work</h2></div>
+  {% if cases %}<div class="grid g3">{% for c in cases %}<a href="{{ c.get_absolute_url }}" class="card"><h3>{{ c.title }}</h3><p class="muted">{{ c.summary }}</p><div style="margin-top:14px">{% for t in c.tag_list %}<span class="tag">{{ t }}</span>{% endfor %}</div></a>{% endfor %}</div>
+  {% else %}<div class="empty"><h3>Our first projects will appear here.</h3><p class="muted" style="margin:10px 0 22px">We are just getting started. Be one of our first clients.</p><a href="{% url 'core:contact' %}" class="btn btn-g">Talk to us</a></div>{% endif %}
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-h"><h2>How a project runs</h2></div>
+  <div class="tl">
+    <div class="st"><b>01</b><h3>Discover</h3><p class="muted">We learn your goals, users and constraints.</p></div>
+    <div class="st"><b>02</b><h3>Design</h3><p class="muted">Architecture and interface planned before code.</p></div>
+    <div class="st"><b>03</b><h3>Build</h3><p class="muted">Clean, tested engineering in clear milestones.</p></div>
+    <div class="st"><b>04</b><h3>Deliver and improve</h3><p class="muted">Launch, hand over, and keep improving together.</p></div>
+  </div>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+  <div class="sec-h"><h2>Work with NZDEV</h2></div>
+  <div class="bento">
+    <a class="card big" href="{% url 'core:contact' %}"><div class="ic"><i class="fa-solid fa-handshake"></i></div><h3>Bring us a problem</h3><p class="muted" style="margin-top:10px;max-width:380px">Tell us what you need built and get a clear plan, scope and next step.</p></a>
+    <a class="card" href="{% url 'core:careers' %}"><h3>Join the team</h3><p class="muted">Engineers, designers and data people.</p></a>
+    <a class="card" href="{% url 'core:partners' %}"><h3>Partner, press and investors</h3><p class="muted">Explore collaboration with us.</p></a>
+  </div>
+</div></section>
+
+{% if posts %}<section class="sec"><div class="wrap"><div class="sec-h"><h2>Latest news</h2></div>
+  <div class="grid g3">{% for p in posts %}<a href="{{ p.get_absolute_url }}" class="card"><span class="tag">{{ p.get_category_display }}</span><h3>{{ p.title }}</h3><p class="muted">{{ p.summary }}</p></a>{% endfor %}</div></div></section>{% endif %}
+
+<section class="cta"><h2>Have a project in mind?</h2><p class="muted" style="margin:16px 0 32px">Let's build something powerful together.</p><a href="{% url 'core:contact' %}" class="btn btn-p">Contact NZDEV</a></section>
+
+<script>
+(function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),w,h,p=[],m={x:-999,y:-999},dpr=Math.min(devicePixelRatio||1,2),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,run=true,on=true;
+function size(){var r=c.parentNode.getBoundingClientRect();w=r.width;h=r.height;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);var n=Math.round(Math.min(95,w*h/15000));p=[];for(var i=0;i<n;i++)p.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28});if(reduce)draw()}
+function draw(){var k=getComputedStyle(document.documentElement).getPropertyValue('--net').trim()||'0,229,255';x.clearRect(0,0,w,h);
+ for(var i=0;i<p.length;i++){var a=p[i];if(!reduce){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1}
+  var dm=Math.hypot(a.x-m.x,a.y-m.y);if(dm<170&&!reduce){a.x+=(m.x-a.x)*.006;a.y+=(m.y-a.y)*.006}
+  for(var j=i+1;j<p.length;j++){var b=p[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<135){x.strokeStyle='rgba('+k+','+(.24*(1-d/135))+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+  if(dm<180){x.strokeStyle='rgba('+k+','+(.55*(1-dm/180))+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(m.x,m.y);x.stroke()}
+  x.fillStyle='rgba('+k+',.75)';x.beginPath();x.arc(a.x,a.y,1.7,0,6.283);x.fill()}
+ if(run&&!reduce)requestAnimationFrame(draw);else on=false}
+size();if(!reduce)draw();addEventListener('resize',size);
+var s=c.parentNode;s.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top});s.addEventListener('pointerleave',function(){m.x=m.y=-999});
+new IntersectionObserver(function(es){run=es[0].isIntersecting;if(run&&!on&&!reduce){on=true;draw()}}).observe(c)})();
+</script>
+{% endblock %}

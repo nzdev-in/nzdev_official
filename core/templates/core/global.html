@@ -1,0 +1,8 @@
+{% extends 'core/base.html' %}
+{% block title %}Global presence - NZDEV{% endblock %}
+{% block content %}
+<section class="page-h"><div class="wrap"><span class="kick">Global presence</span><h1>Built to work with clients anywhere</h1><p class="muted" style="max-width:640px">NZDEV works remotely and across time zones, and this site can be read in 11 languages using the globe button in the menu.</p></div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap">
+{% if offices %}<div class="grid g3">{% for o in offices %}<div class="card"><div class="ic"><i class="fa-solid fa-location-dot"></i></div><h3>{{ o.city }}, {{ o.country }}</h3>{% if o.is_hq %}<span class="tag">Headquarters</span>{% endif %}<p class="muted">{{ o.note }}</p></div>{% endfor %}</div>
+{% else %}<div class="empty"><h3>Office locations will be announced as we grow.</h3><p class="muted">Meanwhile, reach us from anywhere.</p><a href="{% url 'core:contact' %}" class="btn btn-p" style="margin-top:14px">Contact us</a></div>{% endif %}
+</div></section>{% endblock %}

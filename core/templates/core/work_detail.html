@@ -1,0 +1,6 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ case.title }} - NZDEV{% endblock %}
+{% block meta %}{{ case.summary }}{% endblock %}
+{% block content %}
+<section class="page-h"><div class="wrap"><a href="{% url 'core:work' %}" class="more" style="margin:0">← All work</a><h1>{{ case.title }}</h1><p class="muted" style="max-width:640px">{{ case.summary }}</p>{% for t in case.tag_list %}<span class="tag">{{ t }}</span>{% endfor %}</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap">{% if case.cover_url %}<img src="{{ case.cover_url }}" alt="" style="max-width:100%;border-radius:16px;margin-bottom:28px">{% endif %}<div class="prose">{{ case.body|linebreaks }}</div></div></section>{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'core/base.html' %}
+{% block title %}Careers - NZDEV{% endblock %}
+{% block content %}
+<section class="page-h"><div class="wrap"><span class="kick">Careers</span><h1>Build the future with us</h1><p class="muted" style="max-width:620px">We are at the beginning of a global technology group. Early team members shape everything.</p></div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap">
+{% for j in jobs %}<a href="{{ j.get_absolute_url }}" class="card" style="margin-bottom:16px"><div class="row"><div><h3>{{ j.title }}</h3><p class="muted">{{ j.team }}{% if j.team %} · {% endif %}{{ j.location }} · {{ j.employment_type }}</p></div><span class="more" style="margin:0">View role →</span></div></a>
+{% empty %}<div class="empty"><h3>No open roles right now.</h3><p class="muted">We are always glad to hear from talented engineers, designers and data people.</p></div>{% endfor %}
+<div style="margin-top:28px"><a href="{% url 'core:apply' %}" class="btn btn-p">Send a general application</a></div>
+</div></section>{% endblock %}

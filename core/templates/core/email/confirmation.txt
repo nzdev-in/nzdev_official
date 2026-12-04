@@ -1,0 +1,5 @@
+Hi {{ name }},
+
+Thank you for reaching out to NZDEV. We have received your {{ kind }} and our team will get back to you.
+
+- The NZDEV team

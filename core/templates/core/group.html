@@ -1,0 +1,13 @@
+{% extends 'core/base.html' %}
+{% block title %}The NZDEV Group{% endblock %}
+{% block content %}
+<section class="page-h"><div class="wrap"><span class="kick">The group</span><h1>A technology group at its beginning</h1><p class="muted" style="max-width:660px">NZDEV started recently with a clear ambition: to build a global group, beginning with technology. We are early, and we say so plainly.</p></div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="grid g2">
+  <div class="card"><h3>Our mission</h3><p class="muted">Build intelligent, reliable technology that helps organisations anywhere do more.</p></div>
+  <div class="card"><h3>Our vision</h3><p class="muted">A global group of companies, each excellent in its field, growing one division at a time.</p></div></div></div></section>
+<section class="sec alt"><div class="wrap"><div class="sec-h"><span class="kick">Values</span><h2>How we operate</h2></div><div class="grid g4">
+  <div class="card"><h3>Clarity</h3><p class="muted">Plain language, honest timelines.</p></div><div class="card"><h3>Quality</h3><p class="muted">Work we are proud to put our name on.</p></div>
+  <div class="card"><h3>Ownership</h3><p class="muted">We see problems through to the end.</p></div><div class="card"><h3>Openness</h3><p class="muted">Welcoming people and ideas from everywhere.</p></div></div></div></section>
+{% if active_divisions %}<section class="sec"><div class="wrap"><div class="sec-h"><span class="kick">Divisions</span><h2>What the group does today</h2></div><div class="grid g3">{% for d in active_divisions %}<div class="card"><div class="ic"><i class="{{ d.icon }}"></i></div><h3>{{ d.name }}</h3><p class="muted">{{ d.description|default:d.summary }}</p></div>{% endfor %}</div></div></section>{% endif %}
+{% if team %}<section class="sec alt"><div class="wrap"><div class="sec-h"><span class="kick">Leadership</span><h2>The people behind NZDEV</h2></div><div class="grid g3">{% for m in team %}<div class="card"><h3>{{ m.name }}</h3><p style="color:var(--c1)">{{ m.role }}</p><p class="muted" style="margin-top:10px">{{ m.bio }}</p></div>{% endfor %}</div></div></section>{% endif %}
+{% endblock %}

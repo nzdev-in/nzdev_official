@@ -1,0 +1,5 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ cfg.title }} - NZDEV{% endblock %}
+{% block content %}
+<section class="page-h"><div class="wrap"><span class="kick">{{ cfg.kicker }}</span><h1>{{ cfg.title }}</h1><p class="muted" style="max-width:620px">{{ cfg.intro }}</p></div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap" style="max-width:820px">{% include 'core/_form.html' with button="Send message" %}</div></section>{% endblock %}

@@ -1,0 +1,4 @@
+{% extends 'core/base.html' %}
+{% block title %}Thank you - NZDEV{% endblock %}
+{% block content %}<section class="cta"><div class="ic" style="margin:0 auto 18px;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--glow);color:var(--c1);font-size:1.6rem"><i class="fa-solid fa-check"></i></div>
+<h1 style="font-size:clamp(2rem,4vw,3rem);margin:0 0 12px">Thank you, we've received it.</h1><p class="muted" style="margin-bottom:26px">Our team will review your message and get back to you.</p><a href="{% url 'core:home' %}" class="btn btn-g">Back to home</a></section>{% endblock %}

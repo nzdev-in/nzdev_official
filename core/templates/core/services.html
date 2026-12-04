@@ -1,0 +1,7 @@
+{% extends 'core/base.html' %}
+{% block title %}Services - NZDEV{% endblock %}
+{% block content %}
+<section class="page-h"><div class="wrap"><span class="kick">Services</span><h1>What NZDEV Technology builds</h1><p class="muted" style="max-width:620px">AI-powered and traditional software, shaped around each client's needs.</p></div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="grid g3">
+{% for s in services %}<a href="{{ s.get_absolute_url }}" class="card"><div class="ic"><i class="{{ s.icon }}"></i></div><h3>{{ s.title }}</h3><p class="muted">{{ s.summary }}</p><span class="more">Learn more →</span></a>{% empty %}<div class="empty muted">Services coming soon.</div>{% endfor %}
+</div></div></section>{% endblock %}

@@ -1,0 +1,12 @@
+<form method="post" novalidate>{% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+  <div class="frm">
+  {% for f in form.visible_fields %}{% if f.name != 'website' %}
+    <div class="fld {% if f.name == 'message' or f.name == 'skills' %}full{% endif %}"><label for="{{ f.id_for_label }}">{{ f.label }}{% if f.field.required %} *{% endif %}</label>{{ f }}
+      {% for e in f.errors %}<div class="err">{{ e }}</div>{% endfor %}</div>
+  {% endif %}{% endfor %}
+  </div>
+  <div class="hp" aria-hidden="true">{{ form.website }}</div>
+  {% for h in form.hidden_fields %}{{ h }}{% endfor %}
+  <button class="btn btn-p" type="submit">{{ button|default:"Send" }} <i class="fa-solid fa-paper-plane"></i></button>
+</form>

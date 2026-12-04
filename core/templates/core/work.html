@@ -1,0 +1,8 @@
+{% extends 'core/base.html' %}
+{% block title %}Work - NZDEV{% endblock %}
+{% block content %}
+<section class="page-h"><div class="wrap"><span class="kick">Work</span><h1>Selected work</h1></div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap">
+{% if cases %}<div class="grid g3">{% for c in cases %}<a href="{{ c.get_absolute_url }}" class="card">{% if c.sector %}<span class="tag">{{ c.sector }}</span>{% endif %}<h3>{{ c.title }}</h3><p class="muted">{{ c.summary }}</p><div style="margin-top:14px">{% for t in c.tag_list %}<span class="tag">{{ t }}</span>{% endfor %}</div></a>{% endfor %}</div>
+{% else %}<div class="empty"><h3>Selected work is coming soon.</h3><p class="muted">We are a newly started group. Our first projects will appear here.</p><a href="{% url 'core:contact' %}" class="btn btn-p" style="margin-top:14px">Start a project</a></div>{% endif %}
+</div></section>{% endblock %}

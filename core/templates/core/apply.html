@@ -1,0 +1,6 @@
+{% extends 'core/base.html' %}
+{% block title %}{% if job %}{{ job.title }}{% else %}Apply{% endif %} - NZDEV Careers{% endblock %}
+{% block content %}
+<section class="page-h"><div class="wrap"><a href="{% url 'core:careers' %}" class="more" style="margin:0">← Careers</a><h1>{% if job %}{{ job.title }}{% else %}General application{% endif %}</h1>{% if job %}<p class="muted">{{ job.location }} · {{ job.employment_type }}</p>{% endif %}</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap">{% if job %}<div class="prose" style="margin-bottom:40px">{{ job.description|linebreaks }}</div>{% endif %}
+<h2 style="margin-bottom:20px">Apply</h2><div style="max-width:760px">{% include 'core/_form.html' with button="Submit application" %}</div></div></section>{% endblock %}
